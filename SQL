@@ -1,0 +1,90 @@
+### EXPERIMENT - SQL QUERIES
+## SQL QUERIES
+
+---
+### 1 View All Students
+QUERY
+SELECT * FROM Student;
+
+### 2 View Students from a Specific Year
+QUERY
+SELECT * FROM Student
+WHERE Enrollment_Year = 2022;
+
+### 3 Sort Students by Name
+QUERY
+SELECT * FROM Student
+ORDER BY Name ASC;
+
+### 4 Get Top 5 Students Based on Marks
+QUERY
+SELECT * FROM Result
+ORDER BY Marks DESC
+LIMIT 5;
+
+### 5 Display Student Name with Their Marks
+QUERY
+SELECT Student.Name, Result.Marks
+FROM Student
+INNER JOIN Result
+ON Student.Student_ID = Result.Student_ID;
+
+### 6 Count Total Students
+QUERY
+SELECT COUNT(*) AS Total_Students
+FROM Student;
+
+### 7 Total Marks of All Students
+QUERY
+SELECT SUM(Marks) AS Total_Marks
+FROM Result;
+
+### 8 Average Marks of Students
+QUERY
+SELECT AVG(Marks) AS Average_Marks
+FROM Result;
+
+### 9 Highest Marks Scored
+QUERY
+SELECT MAX(Marks) AS Highest_Marks
+FROM Result;
+
+### 10 Count Students by Enrollment Year
+QUERY
+SELECT Enrollment_Year, COUNT(*) AS Total_Students
+FROM Student
+GROUP BY Enrollment_Year;
+
+### 11 Show Only Years Having More Than 3 Students
+QUERY
+SELECT Enrollment_Year, COUNT(*) AS Total_Students
+FROM Student
+GROUP BY Enrollment_Year
+HAVING COUNT(*) > 3;
+
+### 12 Get Unique Enrollment Years
+QUERY
+SELECT DISTINCT Enrollment_Year
+FROM Student;
+
+### 13 Find Students Whose Name Starts with 'A'
+QUERY
+SELECT * FROM Student
+WHERE Name LIKE 'A%';
+
+### 14 Student Name + Subject + Marks
+QUERY
+SELECT Student.Name, Subject.Subject_Name, Result.Marks
+FROM Result
+INNER JOIN Student
+ON Result.Student_ID = Student.Student_ID
+INNER JOIN Subject
+ON Result.Subject_ID = Subject.Subject_ID;
+
+### 15 Show Only Passed Students with Names
+QUERY
+SELECT Student.Name, Result.Marks, Result.Status
+FROM Student
+INNER JOIN Result
+ON Student.Student_ID = Result.Student_ID
+WHERE Result.Status = 'Pass';
